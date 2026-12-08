@@ -1,6 +1,6 @@
 public class App {
     public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+        System.out.println("Welcome to the Gladiator Arena!");
 
           // * Hello good day po student sorry for being a burden as a teacher i really
         // want all of you to be good if not good knowledgable in programming so i decided
