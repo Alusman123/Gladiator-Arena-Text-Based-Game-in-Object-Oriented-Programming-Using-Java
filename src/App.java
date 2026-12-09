@@ -1,6 +1,9 @@
 public class App {
     public static void main(String[] args) throws Exception {
         System.out.println("Welcome to the Gladiator Arena!");
+    
+        Gladiator hero = new Gladiator("Maximus", 100, 15);
+hero.showStats();
 
           // * Hello good day po student sorry for being a burden as a teacher i really
         // want all of you to be good if not good knowledgable in programming so i decided
