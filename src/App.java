@@ -4,6 +4,11 @@ public class App {
     
         Gladiator hero = new Gladiator("Maximus", 100, 15);
 hero.showStats();
+hero.takeDamage(30);
+hero.showStats();
+hero.levelUp();
+hero.showStats();
+System.out.println("Is Maximus alive? " + hero.isAlive());
 
           // * Hello good day po student sorry for being a burden as a teacher i really
         // want all of you to be good if not good knowledgable in programming so i decided
