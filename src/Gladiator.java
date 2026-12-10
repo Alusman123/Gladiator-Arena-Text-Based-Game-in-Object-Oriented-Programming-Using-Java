@@ -1,63 +1,95 @@
+
 // This class is the blueprint for every gladiator in the game
-    public class Gladiator {
-// The gladiator's name        
+public class Gladiator {
+
+    // The gladiator's name
     private String name;
-// How much health the gladiator has left
+
+    // Current and maximum health
     private int health;
-// How strong the gladiator is
+    private int maxHealth;
+
+    // How strong the gladiator is
     private int strength;
-// The gladiator's current level (starts at 1)
+
+    // The gladiator's current level
     private int level;
-    
-// Runs when a new gladiator is created and sets its starting stats
+
+    // Checks whether the gladiator is defending
+    private boolean defending;
+
+    // Runs when a new gladiator is created
     public Gladiator(String name, int health, int strength) {
         this.name = name;
         this.health = health;
+        this.maxHealth = health;
         this.strength = strength;
         this.level = 1;
+        this.defending = false;
     }
 
-        // Gives back the gladiator's name so other classes can read it
+    // Returns the gladiator's name
     public String getName() {
         return name;
     }
 
-    // Gives back the gladiator's current health so other classes can read it
+    // Returns current health
     public int getHealth() {
         return health;
     }
 
-    // Attacks another gladiator and deals damage equal to this gladiator's strength
+    // Returns maximum health
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    // Attacks another gladiator
     public void attack(Gladiator target) {
-        // Show who is attacking whom
         System.out.println(name + " attacks " + target.getName() + "!");
-        // Make the target take damage equal to this gladiator's strength
         target.takeDamage(strength);
     }
 
-// Lowers health by the damage amount and never lets it go below 0
+    // Activates defense
+    public void defend() {
+        defending = true;
+        System.out.println(name + " is defending!");
+    }
+
+    // Reduces health when taking damage
     public void takeDamage(int damage) {
+
+        // Defense reduces incoming damage by half
+        if (defending) {
+            damage = (damage + 1) / 2;
+            defending = false;
+            System.out.println(name + " blocked some damage!");
+        }
+
         health = health - damage;
+
         if (health < 0) {
             health = 0;
         }
+
         System.out.println(name + " took " + damage + " damage!");
     }
 
-  // Gives back true while health is above 0      
+    // Checks if the gladiator is alive
     public boolean isAlive() {
         return health > 0;
     }
 
-  // Raises the level by 1 and adds 20 health and 5 strength
+    // Increases level, health, maximum health, and strength
     public void levelUp() {
         level++;
-        health = health + 20;
-        strength = strength + 5;
+        health += 20;
+        maxHealth += 20;
+        strength += 5;
+
         System.out.println(name + " reached level " + level + "!");
     }
-  
-// Prints the gladiator's name, level, health and strength
+
+    // Displays gladiator information
     public void showStats() {
         System.out.println("Name: " + name);
         System.out.println("Level: " + level);
@@ -65,3 +97,4 @@
         System.out.println("Strength: " + strength);
     }
 }
+
