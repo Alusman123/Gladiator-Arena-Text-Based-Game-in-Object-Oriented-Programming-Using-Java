@@ -1,9 +1,15 @@
-public class Gladiator {
+// This class is the blueprint for every gladiator in the game
+    public class Gladiator {
+// The gladiator's name        
     private String name;
+// How much health the gladiator has left
     private int health;
+// How strong the gladiator is
     private int strength;
+// The gladiator's current level (starts at 1)
     private int level;
-
+    
+// Runs when a new gladiator is created and sets its starting stats
     public Gladiator(String name, int health, int strength) {
         this.name = name;
         this.health = health;
@@ -11,6 +17,7 @@ public class Gladiator {
         this.level = 1;
     }
 
+// Lowers health by the damage amount and never lets it go below 0
     public void takeDamage(int damage) {
         health = health - damage;
         if (health < 0) {
