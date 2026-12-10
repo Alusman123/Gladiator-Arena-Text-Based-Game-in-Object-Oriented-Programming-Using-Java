@@ -17,6 +17,24 @@
         this.level = 1;
     }
 
+        // Gives back the gladiator's name so other classes can read it
+    public String getName() {
+        return name;
+    }
+
+    // Gives back the gladiator's current health so other classes can read it
+    public int getHealth() {
+        return health;
+    }
+
+    // Attacks another gladiator and deals damage equal to this gladiator's strength
+    public void attack(Gladiator target) {
+        // Show who is attacking whom
+        System.out.println(name + " attacks " + target.getName() + "!");
+        // Make the target take damage equal to this gladiator's strength
+        target.takeDamage(strength);
+    }
+
 // Lowers health by the damage amount and never lets it go below 0
     public void takeDamage(int damage) {
         health = health - damage;

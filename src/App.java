@@ -2,13 +2,33 @@ public class App {
     public static void main(String[] args) throws Exception {
         System.out.println("Welcome to the Gladiator Arena!");
     
-        Gladiator hero = new Gladiator("Maximus", 100, 15);
+        // Create two gladiators who will fight each other
+Gladiator hero = new Gladiator("Maximus", 100, 15);
+Gladiator enemy = new Gladiator("Brutus", 80, 12);
+
+// Show both gladiators' starting stats
 hero.showStats();
-hero.takeDamage(30);
+enemy.showStats();
+
+// Keep fighting rounds until one gladiator is dead
+while (hero.isAlive() && enemy.isAlive()) {
+    // The hero attacks first each round
+    hero.attack(enemy);
+    // The enemy only fights back if it survived the hit
+    if (enemy.isAlive()) {
+        enemy.attack(hero);
+    }
+}
+
+// Announce who won the fight
+if (hero.isAlive()) {
+    System.out.println(hero.getName() + " wins the fight!");
+} else {
+    System.out.println(enemy.getName() + " wins the fight!");
+}
+
+// Show the hero's stats after the fight
 hero.showStats();
-hero.levelUp();
-hero.showStats();
-System.out.println("Is Maximus alive? " + hero.isAlive());
 
           // * Hello good day po student sorry for being a burden as a teacher i really
         // want all of you to be good if not good knowledgable in programming so i decided
