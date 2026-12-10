@@ -1,38 +1,26 @@
+
 public class App {
-    public static void main(String[] args) throws Exception {
+
+    public static void main(String[] args) {
+
         System.out.println("Welcome to the Gladiator Arena!");
-    
-        // Create two gladiators who will fight each other
-Gladiator hero = new Gladiator("Maximus", 100, 15);
-Gladiator enemy = new Gladiator("Brutus", 80, 12);
 
-// Show both gladiators' starting stats
-hero.showStats();
-enemy.showStats();
+        // Create the player and enemy.
+        Gladiator hero = new Gladiator("Maximus", 100, 15);
+        Gladiator enemy = new Gladiator("Brutus", 80, 12);
 
-// Keep fighting rounds until one gladiator is dead
-while (hero.isAlive() && enemy.isAlive()) {
-    // The hero attacks first each round
-    hero.attack(enemy);
-    // The enemy only fights back if it survived the hit
-    if (enemy.isAlive()) {
-        enemy.attack(hero);
-    }
-}
+        // Display starting information.
+        System.out.println("\n========== YOUR GLADIATOR ==========");
+        hero.showStats();
 
-// Announce who won the fight
-if (hero.isAlive()) {
-    System.out.println(hero.getName() + " wins the fight!");
-} else {
-    System.out.println(enemy.getName() + " wins the fight!");
-}
+        System.out.println("\n========== YOUR OPPONENT ==========");
+        enemy.showStats();
 
-// Show the hero's stats after the fight
-hero.showStats();
+        // Start the interactive battle.
+        Battle.start(hero, enemy);
 
-          // * Hello good day po student sorry for being a burden as a teacher i really
-        // want all of you to be good if not good knowledgable in programming so i decided
-        // to make this to challange you to be better, im very much sorry for this i hope one day 
-        // you all understand that im doing this to prepare you for the future <3   *//
+        // Display final player stats.
+        System.out.println("\n========== FINAL PLAYER STATS ==========");
+        hero.showStats();
     }
 }
