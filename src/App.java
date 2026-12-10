@@ -122,15 +122,20 @@ public class App {
         while (continueArena) {
 
             String enemyName;
+            String enemyDescription;
 
             if (round == 1) {
                 enemyName = "Brutus";
+                enemyDescription = "A powerful fighter who relies on strong attacks.";
             } else if (round == 2) {
                 enemyName = "Spartacus";
+                enemyDescription = "An experienced gladiator known for his strength.";
             } else if (round == 3) {
                 enemyName = "The Champion";
+                enemyDescription = "The strongest fighter in the arena.";
             } else {
                 enemyName = "Arena Gladiator " + round;
+                enemyDescription = "A skilled fighter who becomes stronger each round.";
             }
 
             int enemyHealth = 80 + ((round - 1) * 20);
@@ -141,6 +146,12 @@ public class App {
 
             System.out.println("\n========== ARENA ROUND "
                     + round + " ==========");
+
+            // Show enemy description
+            System.out.println("\n========== ENEMY DESCRIPTION ==========");
+            System.out.println("Opponent: " + enemyName);
+            System.out.println(enemyDescription);
+            System.out.println("========================================");
 
             System.out.println("\n========== YOUR GLADIATOR ==========");
             hero.showStats();
@@ -237,6 +248,7 @@ public class App {
         hero.showStats();
     }
 }
+
 
 
 
