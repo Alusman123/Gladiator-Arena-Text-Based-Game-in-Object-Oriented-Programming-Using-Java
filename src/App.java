@@ -1,5 +1,4 @@
 
-
 import java.util.Scanner;
 
 public class App {
@@ -115,6 +114,11 @@ public class App {
         int round = 1;
         boolean continueArena = true;
 
+        // Arena statistics
+        int battlesWon = 0;
+        int battlesLost = 0;
+        int roundsCompleted = 0;
+
         while (continueArena) {
 
             String enemyName;
@@ -147,6 +151,9 @@ public class App {
             boolean won = Battle.start(hero, enemy, scanner);
 
             if (won) {
+
+                battlesWon++;
+                roundsCompleted++;
 
                 System.out.println("\nYou won Round " + round + "!");
 
@@ -209,15 +216,28 @@ public class App {
                 }
 
             } else {
+
+                if (!hero.isAlive()) {
+                    battlesLost++;
+                }
+
                 continueArena = false;
             }
         }
 
+        // Display arena statistics
         System.out.println("\n========== ARENA FINISHED ==========");
+
+        System.out.println("\n========== ARENA STATISTICS ==========");
+        System.out.println("Battles Won: " + battlesWon);
+        System.out.println("Battles Lost: " + battlesLost);
+        System.out.println("Rounds Completed: " + roundsCompleted);
+
         System.out.println("\n========== FINAL PLAYER STATS ==========");
         hero.showStats();
     }
 }
+
 
 
 
