@@ -26,10 +26,12 @@
         System.out.println(name + " took " + damage + " damage!");
     }
 
+  // Gives back true while health is above 0      
     public boolean isAlive() {
         return health > 0;
     }
 
+  // Raises the level by 1 and adds 20 health and 5 strength
     public void levelUp() {
         level++;
         health = health + 20;
