@@ -1,4 +1,5 @@
 
+
 // This class is the blueprint for every gladiator in the game
 public class Gladiator {
 
@@ -96,5 +97,17 @@ public class Gladiator {
         System.out.println("Health: " + health);
         System.out.println("Strength: " + strength);
     }
+
+    // Restores the gladiator's health
+    public void heal(int amount) {
+        health += amount;
+
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
+
+        System.out.println(name + " recovered " + amount + " HP!");
+    }
 }
+
 

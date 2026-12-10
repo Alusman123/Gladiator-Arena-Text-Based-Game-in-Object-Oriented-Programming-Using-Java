@@ -3,8 +3,7 @@ import java.util.Scanner;
 
 public class Battle {
 
-    public static void start(Gladiator hero, Gladiator enemy) {
-        Scanner scanner = new Scanner(System.in);
+    public static boolean start(Gladiator hero, Gladiator enemy, Scanner scanner) {
         boolean escaped = false;
 
         System.out.println("\n========== BATTLE START ==========");
@@ -67,5 +66,7 @@ public class Battle {
         } else {
             System.out.println(enemy.getName() + " wins the fight!");
         }
+
+        return hero.isAlive() && !escaped;
     }
 }
