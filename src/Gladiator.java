@@ -38,7 +38,8 @@
         strength = strength + 5;
         System.out.println(name + " reached level " + level + "!");
     }
-
+  
+// Prints the gladiator's name, level, health and strength
     public void showStats() {
         System.out.println("Name: " + name);
         System.out.println("Level: " + level);
