@@ -172,57 +172,76 @@ public class App {
                 shop.addCoins(50);
 
                 hero.levelUp();
-                round++;
 
-                // Menu between rounds
-                boolean inMenu = true;
+                // Check if Maximus defeated The Champion
+                if (round == 3) {
 
-                while (inMenu) {
+                    System.out.println("\n================================");
+                    System.out.println("          THE END");
+                    System.out.println("================================");
+                    System.out.println("Maximus has defeated The Champion!");
+                    System.out.println();
+                    System.out.println("MAXIMUS HAS CLAIMED HIS FREEDOM!");
+                    System.out.println("His days in the arena are over.");
+                    System.out.println("His legend will live forever!");
+                    System.out.println("================================");
 
-                    System.out.println("\n========== ARENA MENU ==========");
-                    System.out.println("[1] Visit Shop");
-                    System.out.println("[2] View Inventory");
-                    System.out.println("[3] Use Health Potion");
-                    System.out.println("[4] Continue Arena");
-                    System.out.print("Choose: ");
+                    continueArena = false;
 
-                    String menuChoice = scanner.nextLine();
+                } else {
 
-                    switch (menuChoice) {
+                    round++;
 
-                        case "1":
-                            shop.showShop();
-                            System.out.print("Choose an item: ");
+                    // Menu between rounds
+                    boolean inMenu = true;
 
-                            int shopChoice = Integer.parseInt(
-                                    scanner.nextLine());
+                    while (inMenu) {
 
-                            shop.buyItem(shopChoice, inventory);
-                            break;
+                        System.out.println("\n========== ARENA MENU ==========");
+                        System.out.println("[1] Visit Shop");
+                        System.out.println("[2] View Inventory");
+                        System.out.println("[3] Use Health Potion");
+                        System.out.println("[4] Continue Arena");
+                        System.out.print("Choose: ");
 
-                        case "2":
-                            inventory.showInventory();
-                            break;
+                        String menuChoice = scanner.nextLine();
 
-                        case "3":
-                            inventory.showInventory();
+                        switch (menuChoice) {
 
-                            System.out.print("Enter item number: ");
+                            case "1":
+                                shop.showShop();
+                                System.out.print("Choose an item: ");
 
-                            int itemChoice = Integer.parseInt(
-                                    scanner.nextLine());
+                                int shopChoice = Integer.parseInt(
+                                        scanner.nextLine());
 
-                            inventory.useItem(itemChoice - 1, hero);
-                            break;
+                                shop.buyItem(shopChoice, inventory);
+                                break;
 
-                        case "4":
-                            inMenu = false;
-                            System.out.println(
-                                    "Preparing for the next battle!");
-                            break;
+                            case "2":
+                                inventory.showInventory();
+                                break;
 
-                        default:
-                            System.out.println("Invalid choice!");
+                            case "3":
+                                inventory.showInventory();
+
+                                System.out.print("Enter item number: ");
+
+                                int itemChoice = Integer.parseInt(
+                                        scanner.nextLine());
+
+                                inventory.useItem(itemChoice - 1, hero);
+                                break;
+
+                            case "4":
+                                inMenu = false;
+                                System.out.println(
+                                        "Preparing for the next battle!");
+                                break;
+
+                            default:
+                                System.out.println("Invalid choice!");
+                        }
                     }
                 }
 
@@ -248,6 +267,7 @@ public class App {
         hero.showStats();
     }
 }
+
 
 
 
