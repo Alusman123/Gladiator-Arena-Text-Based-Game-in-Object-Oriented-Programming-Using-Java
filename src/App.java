@@ -1,4 +1,5 @@
 
+
 import java.util.Scanner;
 
 public class App {
@@ -148,6 +149,9 @@ public class App {
             if (won) {
 
                 System.out.println("\nYou won Round " + round + "!");
+
+                // Give coins as a reward
+                shop.addCoins(50);
 
                 hero.levelUp();
                 round++;

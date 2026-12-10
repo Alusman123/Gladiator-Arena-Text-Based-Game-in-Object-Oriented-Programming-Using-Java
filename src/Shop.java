@@ -31,4 +31,13 @@ public class Shop {
             System.out.println("Leaving the shop.");
         }
     }
+
+    // Adds coins after winning a battle
+    public void addCoins(int amount) {
+        coins += amount;
+
+        System.out.println("Reward earned: " + amount + " coins!");
+        System.out.println("Total coins: " + coins);
+    }
 }
+
