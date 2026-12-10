@@ -5,7 +5,90 @@ public class App {
 
     public static void main(String[] args) {
 
-        System.out.println("Welcome to the Gladiator Arena!");
+        try (Scanner scanner = new Scanner(System.in)) {
+
+            boolean running = true;
+
+            while (running) {
+
+                System.out.println("\n================================");
+                System.out.println("        GLADIATOR ARENA");
+                System.out.println("================================");
+                System.out.println("[1] Start Game");
+                System.out.println("[2] Introduction");
+                System.out.println("[3] How to Play");
+                System.out.println("[4] Exit Game");
+                System.out.print("Choose an option: ");
+
+                String choice = scanner.nextLine();
+
+                switch (choice) {
+
+                    case "1":
+                        startGame(scanner);
+                        running = false;
+                        break;
+
+                    case "2":
+                        showIntroduction(scanner);
+                        break;
+
+                    case "3":
+                        showInstructions(scanner);
+                        break;
+
+                    case "4":
+                        System.out.println("Thanks for playing!");
+                        running = false;
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice!");
+                }
+            }
+        }
+    }
+
+    // Shows Maximus's introduction
+    public static void showIntroduction(Scanner scanner) {
+
+        System.out.println("\n========== INTRODUCTION ==========");
+        System.out.println("In the Roman Empire, a gladiator");
+        System.out.println("named Maximus enters the arena.");
+        System.out.println();
+        System.out.println("He must face powerful opponents");
+        System.out.println("and prove his strength through");
+        System.out.println("every battle.");
+        System.out.println();
+        System.out.println("His journey to become the champion");
+        System.out.println("of the arena begins now!");
+        System.out.println("==================================");
+
+        System.out.println("\nPress Enter to return to Main Menu...");
+        scanner.nextLine();
+    }
+
+    // Shows the game instructions
+    public static void showInstructions(Scanner scanner) {
+
+        System.out.println("\n========== HOW TO PLAY ==========");
+        System.out.println("[1] Attack - Attack your opponent");
+        System.out.println("[2] Defend - Reduce incoming damage");
+        System.out.println("[3] Run - Escape from battle");
+        System.out.println();
+        System.out.println("Win battles to level up.");
+        System.out.println("Visit the shop to buy health potions.");
+        System.out.println("Use potions to restore your health.");
+        System.out.println("=================================");
+
+        System.out.println("\nPress Enter to return to Main Menu...");
+        scanner.nextLine();
+    }
+
+    // Starts the arena game
+    public static void startGame(Scanner scanner) {
+
+        System.out.println("\nWelcome to the Gladiator Arena!");
 
         Gladiator hero = new Gladiator("Maximus", 100, 15);
 
@@ -13,104 +96,116 @@ public class App {
         Inventory inventory = new Inventory();
         Shop shop = new Shop();
 
+        // Starting game introduction
+        System.out.println("\n================================");
+        System.out.println("       THE ARENA AWAITS");
+        System.out.println("================================");
+        System.out.println("Gladiator: " + hero.getName());
+        System.out.println("Starting Level: 1");
+        System.out.println("Starting Health: " + hero.getHealth());
+        System.out.println();
+        System.out.println("Your first opponent is Brutus.");
+        System.out.println("Prepare yourself, Maximus!");
+        System.out.println("================================");
+
+        System.out.println("\nPress Enter to begin...");
+        scanner.nextLine();
+
         int round = 1;
         boolean continueArena = true;
 
-        try (Scanner scanner = new Scanner(System.in)) {
+        while (continueArena) {
 
-            while (continueArena) {
+            String enemyName;
 
-                String enemyName;
+            if (round == 1) {
+                enemyName = "Brutus";
+            } else if (round == 2) {
+                enemyName = "Spartacus";
+            } else if (round == 3) {
+                enemyName = "The Champion";
+            } else {
+                enemyName = "Arena Gladiator " + round;
+            }
 
-                if (round == 1) {
-                    enemyName = "Brutus";
-                } else if (round == 2) {
-                    enemyName = "Spartacus";
-                } else if (round == 3) {
-                    enemyName = "The Champion";
-                } else {
-                    enemyName = "Arena Gladiator " + round;
-                }
+            int enemyHealth = 80 + ((round - 1) * 20);
+            int enemyStrength = 12 + ((round - 1) * 2);
 
-                int enemyHealth = 80 + ((round - 1) * 20);
-                int enemyStrength = 12 + ((round - 1) * 2);
+            Gladiator enemy = new Gladiator(
+                    enemyName, enemyHealth, enemyStrength);
 
-                Gladiator enemy = new Gladiator(
-                        enemyName, enemyHealth, enemyStrength);
+            System.out.println("\n========== ARENA ROUND "
+                    + round + " ==========");
 
-                System.out.println("\n========== ARENA ROUND "
-                        + round + " ==========");
+            System.out.println("\n========== YOUR GLADIATOR ==========");
+            hero.showStats();
 
-                System.out.println("\n========== YOUR GLADIATOR ==========");
-                hero.showStats();
+            System.out.println("\n========== YOUR OPPONENT ==========");
+            enemy.showStats();
 
-                System.out.println("\n========== YOUR OPPONENT ==========");
-                enemy.showStats();
+            boolean won = Battle.start(hero, enemy, scanner);
 
-                boolean won = Battle.start(hero, enemy, scanner);
+            if (won) {
 
-                if (won) {
+                System.out.println("\nYou won Round " + round + "!");
 
-                    System.out.println("\nYou won Round " + round + "!");
+                hero.levelUp();
+                round++;
 
-                    hero.levelUp();
-                    round++;
+                // Menu between rounds
+                boolean inMenu = true;
 
-                    // Menu between rounds
-                    boolean inMenu = true;
+                while (inMenu) {
 
-                    while (inMenu) {
+                    System.out.println("\n========== ARENA MENU ==========");
+                    System.out.println("[1] Visit Shop");
+                    System.out.println("[2] View Inventory");
+                    System.out.println("[3] Use Health Potion");
+                    System.out.println("[4] Continue Arena");
+                    System.out.print("Choose: ");
 
-                        System.out.println("\n========== ARENA MENU ==========");
-                        System.out.println("[1] Visit Shop");
-                        System.out.println("[2] View Inventory");
-                        System.out.println("[3] Use Health Potion");
-                        System.out.println("[4] Continue Arena");
-                        System.out.print("Choose: ");
+                    String menuChoice = scanner.nextLine();
 
-                        String choice = scanner.nextLine();
+                    switch (menuChoice) {
 
-                        switch (choice) {
+                        case "1":
+                            shop.showShop();
+                            System.out.print("Choose an item: ");
 
-                            case "1":
-                                shop.showShop();
-                                System.out.print("Choose an item: ");
+                            int shopChoice = Integer.parseInt(
+                                    scanner.nextLine());
 
-                                int shopChoice = Integer.parseInt(
-                                        scanner.nextLine());
+                            shop.buyItem(shopChoice, inventory);
+                            break;
 
-                                shop.buyItem(shopChoice, inventory);
-                                break;
+                        case "2":
+                            inventory.showInventory();
+                            break;
 
-                            case "2":
-                                inventory.showInventory();
-                                break;
+                        case "3":
+                            inventory.showInventory();
 
-                            case "3":
-                                inventory.showInventory();
+                            System.out.print("Enter item number: ");
 
-                                System.out.print("Enter item number: ");
+                            int itemChoice = Integer.parseInt(
+                                    scanner.nextLine());
 
-                                int itemChoice = Integer.parseInt(
-                                        scanner.nextLine());
+                            inventory.useItem(itemChoice - 1, hero);
+                            break;
 
-                                inventory.useItem(itemChoice - 1, hero);
-                                break;
+                        case "4":
+                            inMenu = false;
+                            System.out.println(
+                                    "Preparing for the next battle!");
+                            break;
 
-                            case "4":
-                                inMenu = false;
-                                System.out.println(
-                                        "Preparing for the next battle!");
-                                break;
-
-                            default:
-                                System.out.println("Invalid choice!");
-                        }
+                        default:
+                            System.out.println("Invalid choice!");
                     }
-
-                } else {
-                    continueArena = false;
                 }
+
+            } else {
+                continueArena = false;
             }
         }
 
@@ -119,5 +214,6 @@ public class App {
         hero.showStats();
     }
 }
+
 
 
